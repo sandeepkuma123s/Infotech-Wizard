@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simplifying Compliance For Research Analysts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── RESET & BASE ─────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #fff;
+      color: #1a1a2e;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ─── CSS VARIABLES ───────────────────────────────────────────── */
+    :root {
+      --purple: #4F46E5;
+      --purple-light: #6D64F5;
+      --purple-dark: #3730A3;
+      --purple-bg: #F0EFFF;
+      --text-main: #0F0F2D;
+      --text-muted: #6B7280;
+      --text-body: #374151;
+      --white: #FFFFFF;
+      --border: #E5E7EB;
+      --shadow: 0 4px 24px rgba(79,70,229,0.10);
+      --radius: 12px;
+      --container: 1400px;
+    }
+
+    /* ─── CONTAINER ───────────────────────────────────────────────── */
+    .container {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 48px;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+       NAVBAR
+    ═══════════════════════════════════════════════════════════════ */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      height: 72px;
+      display: flex;
+      align-items: center;
+    }
+    .navbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    /* Logo */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      background: var(--purple-bg);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo-icon svg { width: 22px; height: 22px; }
+
+    /* Nav links */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+    .nav-links a {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-body);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--purple); }
+
+    /* CTA button */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--purple);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 11px 22px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      white-space: nowrap;
+    }
+    .btn-primary:hover { background: var(--purple-dark); transform: translateY(-1px); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      color: var(--purple);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 11px 22px;
+      border-radius: 8px;
+      border: 2px solid var(--purple);
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      white-space: nowrap;
+    }
+    .btn-secondary:hover { background: var(--purple-bg); transform: translateY(-1px); }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+    .hamburger span {
+      width: 24px;
+      height: 2px;
+      background: var(--text-main);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    /* Mobile nav */
+    .mobile-nav {
+      display: none;
+      flex-direction: column;
+      gap: 0;
+      position: absolute;
+      top: 72px;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px 20px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      padding: 12px 0;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text-body);
+      border-bottom: 1px solid var(--border);
+    }
+    .mobile-nav a:last-child { border-bottom: none; }
+    .mobile-nav .btn-primary { margin-top: 12px; width: 100%; justify-content: center; }
+
+    /* ═══════════════════════════════════════════════════════════════
+       HERO SECTION
+    ═══════════════════════════════════════════════════════════════ */
+    .hero {
+      padding: 72px 0 64px;
+      overflow: hidden;
+    }
+    .hero .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 64px;
+    }
+
+    /* Left column */
+    .hero-left { max-width: 580px; }
+
+    /* Chevrons / decorative arrows */
+    .hero-chevrons {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 28px;
+    }
+    .hero-chevrons .chev {
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-chevrons svg {
+      width: 22px;
+      height: 22px;
+    }
+    .hero-chevrons .chev:nth-child(1) svg { opacity: 0.22; }
+    .hero-chevrons .chev:nth-child(2) svg { opacity: 0.38; }
+    .hero-chevrons .chev:nth-child(3) svg { opacity: 0.55; }
+    .hero-chevrons .chev:nth-child(4) svg { opacity: 0.72; }
+    .hero-chevrons .chev:nth-child(5) svg { opacity: 0.88; }
+    .hero-chevrons .chev:nth-child(6) svg { opacity: 1; }
+    .hero-chevrons .chev:nth-child(7) svg { opacity: 1; }
+
+    /* Headline */
+    .hero-h1 {
+      font-size: clamp(34px, 4vw, 54px);
+      font-weight: 800;
+      line-height: 1.12;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+      margin-bottom: 22px;
+    }
+    .hero-h1 .accent { color: var(--purple); }
+
+    /* Subtext */
+    .hero-sub {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 28px;
+      max-width: 460px;
+    }
+
+    /* Checklist */
+    .hero-checks {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+    .hero-check {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--text-body);
+    }
+    .check-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--purple);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .check-icon svg { width: 12px; height: 12px; }
+
+    /* CTA row */
+    .hero-ctas {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* ── Right column ── */
+    .hero-right {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* Illustration wrapper */
+    .hero-illus-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+    }
+
+    /* The SVG illustration */
+    .hero-illus {
+      width: 100%;
+    }
+
+    /* Floating rating card */
+    .rating-card {
+      position: absolute;
+      bottom: 40px;
+      left: -20px;
+      background: #fff;
+      border-radius: 14px;
+      padding: 16px 20px;
+      box-shadow: 0 8px 32px rgba(79,70,229,0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 170px;
+      animation: float 3s ease-in-out infinite;
+    }
+    .rating-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .rating-num {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1;
+    }
+    .stars { display: flex; gap: 2px; }
+    .stars svg { width: 14px; height: 14px; fill: #FBBF24; }
+    .rating-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Floating "trusted by" card */
+    .trust-card {
+      position: absolute;
+      top: 40px;
+      right: -12px;
+      background: #fff;
+      border-radius: 14px;
+      padding: 14px 18px;
+      box-shadow: 0 8px 32px rgba(79,70,229,0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 130px;
+      animation: float 3.5s ease-in-out infinite reverse;
+    }
+    .trust-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--purple-bg);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+    .trust-icon svg { width: 22px; height: 22px; }
+    .trust-num {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1;
+    }
+    .trust-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 500;
+      text-align: center;
+      margin-top: 4px;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+       WHY COMPLIANCE SECTION (second section)
+    ═══════════════════════════════════════════════════════════════ */
+    .why-section {
+      background: var(--purple-bg);
+      padding: 80px 0;
+    }
+    .why-section .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--purple);
+      background: #E0DFFF;
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+    .section-h2 {
+      font-size: clamp(26px, 3vw, 38px);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      margin-bottom: 18px;
+    }
+    .section-h2 .accent { color: var(--purple); }
+    .section-body {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.75;
+      margin-bottom: 32px;
+    }
+
+    /* Stats row */
+    .stats-row {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .stat-item {}
+    .stat-num {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--purple);
+      line-height: 1;
+    }
+    .stat-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Cards grid */
+    .why-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .why-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .why-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(79,70,229,0.14);
+    }
+    .why-card-icon {
+      width: 46px;
+      height: 46px;
+      background: var(--purple-bg);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .why-card-icon svg { width: 24px; height: 24px; }
+    .why-card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+    .why-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════════════════════════════════════ */
+
+    /* 1280px */
+    @media (max-width: 1280px) {
+      .container { padding: 0 40px; }
+      .hero .container { gap: 48px; }
+      .why-section .container { gap: 52px; }
+    }
+
+    /* 768px — Tablet */
+    @media (max-width: 768px) {
+      .container { padding: 0 24px; }
+
+      /* Nav */
+      .nav-links, .navbar .btn-primary { display: none; }
+      .hamburger { display: flex; }
+
+      /* Hero */
+      .hero { padding: 48px 0 40px; }
+      .hero .container {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+      .hero-left { max-width: 100%; }
+      .hero-right { order: -1; }
+      .hero-illus-wrap { max-width: 420px; margin: 0 auto; }
+      .rating-card { bottom: 20px; left: 0; }
+      .trust-card { top: 20px; right: 0; }
+
+      /* Why */
+      .why-section { padding: 60px 0; }
+      .why-section .container { grid-template-columns: 1fr; gap: 48px; }
+      .why-cards { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* 375px — Mobile */
+    @media (max-width: 480px) {
+      .container { padding: 0 16px; }
+      .hero { padding: 36px 0 32px; }
+      .hero-ctas { flex-direction: column; }
+      .hero-ctas .btn-primary,
+      .hero-ctas .btn-secondary { width: 100%; justify-content: center; }
+      .why-cards { grid-template-columns: 1fr; }
+      .stats-row { gap: 20px; }
+      .rating-card { left: -8px; min-width: 150px; }
+      .trust-card { right: -8px; min-width: 110px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ NAVBAR ═══════════════════════════════════════════════════ -->
+  <nav class="navbar">
+    <div class="container">
+      <!-- Logo -->
+      <a href="#" class="logo">
+        <div class="logo-icon">
+          <!-- Simple target/lens icon similar to Figma preview -->
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="9" stroke="#4F46E5" stroke-width="2"/>
+            <circle cx="12" cy="12" r="4" fill="#4F46E5"/>
+            <line x1="12" y1="3" x2="12" y2="7" stroke="#4F46E5" stroke-width="2" stroke-linecap="round"/>
+            <line x1="12" y1="17" x2="12" y2="21" stroke="#4F46E5" stroke-width="2" stroke-linecap="round"/>
+            <line x1="3" y1="12" x2="7" y2="12" stroke="#4F46E5" stroke-width="2" stroke-linecap="round"/>
+            <line x1="17" y1="12" x2="21" y2="12" stroke="#4F46E5" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        Logo
+      </a>
+
+      <!-- Desktop nav links -->
+      <ul class="nav-links">
+        <li><a href="#" class="active">Home</a></li>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Our Services</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+
+      <!-- CTA -->
+      <button class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.52 12a19.79 19.79 0 01-3.07-8.67A2 2 0 013.44 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.91 9.91a16 16 0 006.29 6.29l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        Contact Us
+      </button>
+
+      <!-- Hamburger (mobile) -->
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobile nav -->
+    <div class="mobile-nav" id="mobile-nav">
+      <a href="#">Home</a>
+      <a href="#">About Us</a>
+      <a href="#">Our Services</a>
+      <a href="#">Pricing</a>
+      <a href="#">FAQ</a>
+      <a href="#">Contact</a>
+      <button class="btn-primary">Contact Us</button>
+    </div>
+  </nav>
+
+  <!-- ═══ HERO ══════════════════════════════════════════════════════ -->
+  <section class="hero">
+    <div class="container">
+
+      <!-- Left -->
+      <div class="hero-left">
+        <!-- Decorative chevrons (>>>>>>>>) -->
+        <div class="hero-chevrons" aria-hidden="true">
+          <div class="chev"><svg viewBox="0 0 24 24" fill="none"><polyline points="9 6 15 12 9 18" stroke="#4F46E5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="chev"><svg viewBox="0 0 24 24" fill="none"><polyline points="9 6 15 12 9 18" stroke="#4F46E5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="chev"><svg viewBox="0 0 24 24" fill="none"><polyline points="9 6 15 12 9 18" stroke="#4F46E5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="chev"><svg viewBox="0 0 24 24" fill="none"><polyline points="9 6 15 12 9 18" stroke="#4F46E5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="chev"><svg viewBox="0 0 24 24" fill="none"><polyline points="9 6 15 12 9 18" stroke="#4F46E5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="chev"><svg viewBox="0 0 24 24" fill="none"><polyline points="9 6 15 12 9 18" stroke="#4F46E5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="chev"><svg viewBox="0 0 24 24" fill="none"><polyline points="9 6 15 12 9 18" stroke="#4F46E5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+
+        <h1 class="hero-h1">
+          Simplifying<br />
+          <span class="accent">Compliance</span> For<br />
+          Research Analysts
+        </h1>
+
+        <p class="hero-sub">
+          Stay Focused On Your Insights—We'll Handle The Compliance. Our Expert
+          Solutions Ensure Your Research Practices Meet Every Regulatory
+          Requirement With Confidence And Ease.
+        </p>
+
+        <ul class="hero-checks">
+          <li class="hero-check">
+            <span class="check-icon">
+              <svg viewBox="0 0 12 12" fill="none"><polyline points="2 6 5 9 10 3" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            End-To-End Compliance Support
+          </li>
+          <li class="hero-check">
+            <span class="check-icon">
+              <svg viewBox="0 0 12 12" fill="none"><polyline points="2 6 5 9 10 3" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            Regulatory Filings Made Simple
+          </li>
+          <li class="hero-check">
+            <span class="check-icon">
+              <svg viewBox="0 0 12 12" fill="none"><polyline points="2 6 5 9 10 3" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            Tailored Solutions For Independent Analysts & Firms
+          </li>
+        </ul>
+
+        <div class="hero-ctas">
+          <button class="btn-primary">Get Started</button>
+          <button class="btn-secondary">Book A Consultation</button>
+        </div>
+      </div>
+
+      <!-- Right: Illustration -->
+      <div class="hero-right">
+        <div class="hero-illus-wrap">
+
+          <!-- SVG Illustration: professional woman with laptop / compliance theme -->
+          <svg class="hero-illus" viewBox="0 0 500 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Background circle -->
+            <circle cx="265" cy="240" r="210" fill="#F0EFFF"/>
+
+            <!-- Desk / table -->
+            <rect x="90" y="330" width="340" height="14" rx="7" fill="#C7C4F6"/>
+            <rect x="150" y="344" width="20" height="60" rx="5" fill="#B8B5EF"/>
+            <rect x="350" y="344" width="20" height="60" rx="5" fill="#B8B5EF"/>
+
+            <!-- Laptop body -->
+            <rect x="155" y="240" width="200" height="128" rx="10" fill="#4F46E5"/>
+            <rect x="163" y="248" width="184" height="112" rx="6" fill="#3730A3"/>
+            <!-- Laptop screen content (code lines) -->
+            <rect x="173" y="260" width="80" height="6" rx="3" fill="#6D64F5" opacity="0.7"/>
+            <rect x="173" y="274" width="120" height="6" rx="3" fill="#8B83F7" opacity="0.5"/>
+            <rect x="173" y="288" width="60" height="6" rx="3" fill="#6D64F5" opacity="0.7"/>
+            <rect x="173" y="302" width="100" height="6" rx="3" fill="#8B83F7" opacity="0.4"/>
+            <rect x="173" y="316" width="70" height="6" rx="3" fill="#6D64F5" opacity="0.6"/>
+            <rect x="173" y="330" width="90" height="6" rx="3" fill="#8B83F7" opacity="0.5"/>
+            <!-- Laptop base -->
+            <rect x="120" y="368" width="272" height="12" rx="6" fill="#4F46E5" opacity="0.6"/>
+
+            <!-- Woman body (simplified illustration) -->
+            <!-- Legs -->
+            <rect x="222" y="310" width="28" height="60" rx="8" fill="#F3D5B5"/>
+            <rect x="258" y="310" width="28" height="60" rx="8" fill="#F3D5B5"/>
+            <!-- Shoes -->
+            <ellipse cx="236" cy="372" rx="20" ry="8" fill="#3730A3"/>
+            <ellipse cx="272" cy="372" rx="20" ry="8" fill="#3730A3"/>
+
+            <!-- Skirt/lower body -->
+            <path d="M200 270 Q230 340 258 330 Q280 340 310 270 Z" fill="#4F46E5"/>
+
+            <!-- Torso / blouse -->
+            <rect x="205" y="195" width="100" height="90" rx="12" fill="#6D64F5"/>
+
+            <!-- Arms -->
+            <!-- Left arm (holding laptop/bag) -->
+            <path d="M205 220 Q170 250 160 290" stroke="#F3D5B5" stroke-width="22" stroke-linecap="round"/>
+            <!-- Right arm (extended) -->
+            <path d="M305 220 Q340 240 360 210" stroke="#F3D5B5" stroke-width="22" stroke-linecap="round"/>
+
+            <!-- Bag / briefcase -->
+            <rect x="120" y="260" width="62" height="52" rx="8" fill="#3730A3"/>
+            <rect x="134" y="250" width="34" height="14" rx="4" fill="none" stroke="#6D64F5" stroke-width="3"/>
+            <line x1="120" y1="286" x2="182" y2="286" stroke="#6D64F5" stroke-width="2"/>
+
+            <!-- Head -->
+            <circle cx="255" cy="160" r="46" fill="#F3D5B5"/>
+
+            <!-- Hair -->
+            <path d="M210 155 Q215 100 255 95 Q295 100 300 155 Q295 130 280 125 Q260 118 240 125 Q222 130 210 155Z" fill="#2D2013"/>
+            <path d="M210 155 Q205 175 210 195 Q218 190 215 170 Z" fill="#2D2013"/>
+
+            <!-- Face -->
+            <circle cx="242" cy="165" r="5" fill="#2D2013"/><!-- left eye -->
+            <circle cx="268" cy="165" r="5" fill="#2D2013"/><!-- right eye -->
+            <path d="M243 180 Q255 190 267 180" stroke="#C0765A" stroke-width="2.5" stroke-linecap="round" fill="none"/><!-- smile -->
+
+            <!-- Neck -->
+            <rect x="242" y="200" width="26" height="18" rx="4" fill="#F3D5B5"/>
+
+            <!-- Document floating -->
+            <rect x="340" y="170" width="90" height="110" rx="8" fill="#fff" filter="url(#shadow1)"/>
+            <defs>
+              <filter id="shadow1" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#4F46E5" flood-opacity="0.15"/>
+              </filter>
+            </defs>
+            <rect x="352" y="186" width="66" height="5" rx="2.5" fill="#4F46E5"/>
+            <rect x="352" y="198" width="50" height="4" rx="2" fill="#E5E7EB"/>
+            <rect x="352" y="210" width="58" height="4" rx="2" fill="#E5E7EB"/>
+            <rect x="352" y="222" width="44" height="4" rx="2" fill="#E5E7EB"/>
+            <rect x="352" y="234" width="55" height="4" rx="2" fill="#E5E7EB"/>
+            <!-- Checkmark on doc -->
+            <circle cx="390" cy="258" r="14" fill="#4F46E5"/>
+            <polyline points="383,258 388,264 398,252" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+
+          <!-- Floating: Rating card -->
+          <div class="rating-card">
+            <div class="rating-top">
+              <span class="rating-num">4.8</span>
+              <div class="stars">
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+            </div>
+            <div class="rating-label">Clients Rating</div>
+          </div>
+
+          <!-- Floating: Trusted by card -->
+          <div class="trust-card">
+            <div class="trust-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="20" height="14" rx="2"/>
+                <path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/>
+              </svg>
+            </div>
+            <div class="trust-num">250+</div>
+            <div class="trust-label">Trusted By<br/>Professionals</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ WHY COMPLIANCE SECTION ═══════════════════════════════════ -->
+  <section class="why-section">
+    <div class="container">
+
+      <!-- Left: Text -->
+      <div>
+        <span class="section-eyebrow">Why It Matters</span>
+        <h2 class="section-h2">
+          In Today's Regulatory Environment,<br />
+          Even A Small Oversight Can Lead To<br />
+          <span class="accent">Serious Consequences</span>
+        </h2>
+        <p class="section-body">
+          Research analysts face increasing scrutiny from regulators worldwide.
+          Missing a filing deadline, misclassifying a transaction, or failing to
+          disclose a conflict of interest can result in heavy fines, licence
+          suspension, or reputational damage that takes years to repair.
+          Our proactive compliance framework keeps you ahead of every requirement.
+        </p>
+
+        <div class="stats-row">
+          <div class="stat-item">
+            <div class="stat-num">98%</div>
+            <div class="stat-desc">Filing accuracy rate</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">250+</div>
+            <div class="stat-desc">Analysts protected</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">0</div>
+            <div class="stat-desc">Regulatory penalties</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Cards -->
+      <div class="why-cards">
+
+        <div class="why-card">
+          <div class="why-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <h3>Regulatory Risk Shield</h3>
+          <p>Proactive monitoring of SEC, FINRA, and global regulatory updates ensures you're never caught off-guard.</p>
+        </div>
+
+        <div class="why-card">
+          <div class="why-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>
+            </svg>
+          </div>
+          <h3>Automated Filing</h3>
+          <p>Deadlines tracked and filings submitted automatically — never miss a Form ADV or 13F again.</p>
+        </div>
+
+        <div class="why-card">
+          <div class="why-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <h3>Real-Time Alerts</h3>
+          <p>Instant notifications when regulatory thresholds, disclosure windows, or holding limits are approached.</p>
+        </div>
+
+        <div class="why-card">
+          <div class="why-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 00-3-3.87"/>
+              <path d="M16 3.13a4 4 0 010 7.75"/>
+            </svg>
+          </div>
+          <h3>Dedicated Expert Team</h3>
+          <p>Seasoned compliance professionals with CFA and JD credentials available whenever you need guidance.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ JS: Hamburger ════════════════════════════════════════════ -->
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobile-nav');
+    hamburger.addEventListener('click', () => {
+      mobileNav.classList.toggle('open');
+    });
+  </script>
+
+</body>
+</html>
